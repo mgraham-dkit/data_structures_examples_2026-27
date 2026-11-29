@@ -1,0 +1,16 @@
+[Where DynamicArray is used]
+One possible alternative would be a LinkedList. This would allow a more efficient add action (O(1)
+in comparison to the dynamic array's O(N) as there is no need to resize the data storage. However,
+this would need to be carefully considered, as LinkedLists have a higher storage overhead
+(each element needs a Node wrapped around it). DynamicArrays reserve storage space in advance, meaning
+their upfront costs are higher, but overall their storage costs are lower. Additionally, LinkedLists have
+slower access operations as they cannot directly access an index, only iterate to it.
+
+Where the priority is adding elements (i.e. the list is going to be storing data a lot, but infrequently accessed)
+then LinkedLists may be more feasible if memory availability is not a factor. Where the priority is memory conservation, DynamicArrays may prove more suitable.
+
+If the add operation will be the most frequently carried out, and retrieval is of lower importance,
+then a LinkedList would be a better choice. Where other actions are more common, LinkedLists may not
+be as suitable.
+
+[FLIP POINT OF VIEW IF WRITING IT FROM LINKEDLIST SIDE]
