@@ -1,0 +1,35 @@
+Worst case time complexities:
+    Add:
+        Time complexity: O(N) - Linear time complexity
+        Explanation: While adding to an array is O(1) on average as you have direct access to all positions,
+        this increases to O(N) where the array does not have sufficient space - a new array must be made and the
+        original data looped through and copied into the new array (Looping through all elements requires N iterations).
+        Even though the average case is the more common one, the worst case is always where the array runs out of space.
+    Retrieve (get):
+        Time complexity: O(1) - Fixed time complexity
+        Explanation: Arrays provide direct random access to any index within their boundaries
+        (due to them being contiguous data structures in memory - Java can calculate exactly where
+        a specific slot/array position is in memory by multiplying the index to be accessed
+        by the size of that data type and skip straight to that position in memory).
+        Therefore, retrieval is not dependent on the amount of information in the structure; it will
+        run with the same number of actions whether there are 10 elements or 10000 elements in the data structure.
+    Remove:
+        Time complexity: O(N) where N is the number of elements in the list - Linear time complexity
+        Explanation: While accessing the index to be removed is O(1), removing the element requires shifting
+        all remaining elements to the right of that index back by one. To do this, the process must iterate
+        through the remaining positions, copying an element into the slot before it. Where the index requested is
+        position 0, N-1 elements must be moved back. As N is the most impactful aspect of the calculation
+        (the fixed element never changes, but N changing impacts how efficiently the action is done), the overall
+        complexity is considered to be O(N).
+    Size:
+        Time complexity: O(1) - Fixed time complexity.
+        Explanation: The action is returning a single variable's contents.
+        There are no repeating steps or dependency on the number of elements -
+        the action will run with the same number of actions whether there are 10 elements
+        or 10000 elements in the data structure.
+    Is Empty:
+        Time complexity: O(1) - Fixed time complexity.
+        Explanation: The action is checking a single variable's contents.
+        There are no repeating steps or dependency on the number of elements -
+        the action will run with the same number of actions whether there are 10 elements
+        or 10000 elements in the data structure.

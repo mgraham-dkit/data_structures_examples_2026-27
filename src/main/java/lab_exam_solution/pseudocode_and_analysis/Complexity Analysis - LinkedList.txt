@@ -1,0 +1,38 @@
+Worst case time complexities:
+    Add:
+        Time complexity: O(1) - Fixed time complexity
+        Explanation: As there is a direct link to the end of the list, there is no need for a repeating action;
+        the new element can be attached to the end of the list without iterating through the rest of the elements.
+        The action will run with the same number of actions whether the list is empty or there are 10000 elements
+        already in place.
+    Retrieve (get):
+        Time complexity: O(N) where N is the number of elements in the list - Linear time complexity
+        Explanation: As there is no way to directly access within a linked list
+        (direct access is only available for the first and last nodes as only these have specifically tracked
+        references)
+        the only way to access the specified position is to iterate through all elements up to that point
+        (following the reference "path" laid out with the .next pointers)
+        The requested index may be the second last position (n-1), but as N is the most impactful aspect of the
+        calculation (the fixed element never changes, but N changing impacts how efficiently the action is done)
+        the overall complexity is considered to be O(N)
+    Remove:
+        Time complexity: O(N) where N is the number of elements in the list - Linear time complexity
+        Explanation: As there is no way to directly access within a linked list
+        (direct access is only available for the first and last nodes as only these have specifically tracked
+        references)
+        the only way to access the specified position to remove from it is to iterate through the list
+        (following the reference "path" laid out with the .next pointers)
+        Even if the index provided is the last element, the cost is still O(N) as you can only remove from a list
+        if you can change the node BEFORE the one being removed.
+    Size:
+        Time complexity: O(1) - Fixed time complexity.
+        Explanation: The action is returning a single variable's contents.
+        There are no repeating steps or dependency on the number of elements -
+        the action will run with the same number of actions whether there are 10 elements
+        or 10000 elements in the data structure.
+    Is Empty:
+        Time complexity: O(1) - Fixed time complexity.
+        Explanation: The action is checking a single variable's contents.
+        There are no repeating steps or dependency on the number of elements -
+        the action will run with the same number of actions whether there are 10 elements
+        or 10000 elements in the data structure.
