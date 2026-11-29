@@ -1,0 +1,30 @@
+Worst case time complexities:
+    Add:
+        Time complexity: O(1) - Fixed time complexity
+        Explanation: As there is a direct link to the end of the set, there is no need for a repeating action;
+        the new element can be attached to the end of the set without iterating through the rest of the elements.
+        The action will run with the same number of actions whether the set is empty or there are 10000 elements
+        already in place.
+    Remove:
+        Time complexity: O(N) where N is the number of elements in the set - Linear time complexity
+        Explanation: As there is no way to know where a specific element may be within the set, every element
+        must be examined before a removal can occur. To facilitate this, the set is required to iterate
+        through all data in the set, requiring N iterations.
+    Contains:
+        Time complexity: O(N) where N is the number of elements in the set - Linear time complexity
+        Explanation: To confirm that an element is present, the set is required to iterate through each
+        of the stored elements to check if it matches the target. As the element being searched for may
+        not exist in the set (which cannot be confirmed without checking every element for a match), the
+        number of iterations required would be N.
+    Size:
+        Time complexity: O(1) - Fixed time complexity.
+        Explanation: The action is returning a single variable's contents.
+        There are no repeating steps or dependency on the number of elements -
+        the action will run with the same number of actions whether there are 10 elements
+        or 10000 elements in the data structure.
+    Is Empty:
+        Time complexity: O(1) - Fixed time complexity.
+        Explanation: The action is checking a single variable's contents.
+        There are no repeating steps or dependency on the number of elements -
+        the action will run with the same number of actions whether there are 10 elements
+        or 10000 elements in the data structure.
