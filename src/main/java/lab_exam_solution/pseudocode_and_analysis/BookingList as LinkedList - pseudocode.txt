@@ -1,0 +1,91 @@
+Requirements:
+    private static Node class containing:
+        Booking object (data)
+        Node (reference to next node in list)
+
+    Node tracking first element in list (first)
+    Node tracking last element in list (last)
+    Counter to track number of elements in list (size)
+
+
+Action: Add a booking to end of list
+Input: Element to be added (booking)
+Output: None
+
+Steps:
+    IF booking is null:
+        Throw new IllegalArgumentException indicating null bookings cannot be added
+    END IF
+
+    Store Booking in Node (newNode)
+
+    IF size equals 0:
+        Set first to newNode
+        Set last to newNode
+    ELSE:
+        Set last.next to newNode
+        Set last to newNode
+    END ELSE
+
+    Increase size by 1
+
+Action: Retrieve a booking from a specific index in a list
+Input: Index to retrieve from
+Output: Booking at the specified index
+
+Steps:
+    IF index is less than 0 or index is greater than or equal to size:
+        Throw new IndexOutOfBoundsException indicating the index must be within 0 and size-1
+    END IF
+
+    Create node (current) and set equal to first
+    FOR i from 0 to index:
+        Set current to current.next
+    END FOR
+
+    return current.data
+
+Action: Remove a booking from a specific index in a list
+Input: Index to remove from
+Output: Booking at the specified index
+
+Steps:
+    IF index is less than 0 or index is greater than or equal to size:
+        Throw new IndexOutOfBoundsException indicating the index must be within 0 and size-1
+    END IF
+
+    Create Booking (removed)
+
+    IF index is 0:
+        Set removed to first.data
+        Set first to first.next
+        IF first is null:
+            Set last to null
+        END IF
+    ELSE:
+        Create node (current) and set to first
+        Create node (prev) and set to null
+
+        FOR i from 0 to index:
+            Set prev to current
+            Set current to current.next
+        END FOR
+
+        Set removed to current.data
+        Set prev.next to current.next
+
+        IF current equals last:
+            Set last to prev
+        END IF
+    END ELSE
+
+    Decrease size by 1
+    Return removed
+
+Action: Check if the list is empty
+Input: None
+Output: True if the list is empty, false otherwise
+
+Steps:
+    Return if size equals 0
+    (Could also be return if first equals null)
