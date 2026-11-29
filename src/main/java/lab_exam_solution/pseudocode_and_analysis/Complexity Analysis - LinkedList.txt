@@ -24,6 +24,14 @@ Worst case time complexities:
         (following the reference "path" laid out with the .next pointers)
         Even if the index provided is the last element, the cost is still O(N) as you can only remove from a list
         if you can change the node BEFORE the one being removed.
+    Find:
+        Time complexity: O(N) where N is the number of elements in the list - Linear time complexity
+        Explanation: To identify all matching elements, the list is required to iterate through each
+        of the stored elements and compare its information. As the data is required to be stored in an array, it
+        must then be copied into an array of the correct size (so that no blanks remain). While this is another
+        O(N) operation (leaving the actual operation cost at N + N operations), adding a second N is not impactful
+        enough to reclassify the process (it adds a fixed number of extra N operations, which is not impacted by
+        the amount of data in the list.) Therefore, the final complexity is considered to be O(N)
     Size:
         Time complexity: O(1) - Fixed time complexity.
         Explanation: The action is returning a single variable's contents.
