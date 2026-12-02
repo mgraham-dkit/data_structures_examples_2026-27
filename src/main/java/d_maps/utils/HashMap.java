@@ -25,22 +25,32 @@ public class HashMap<K, V> {
     public V put(K key, V value){
         Objects.requireNonNull(key, "Key cannot be null");
         int slot = hashFunction(key);
+
+        // Make sure a list exists to search/store in
         if(map[slot] == null) {
-            Entry<K, V> newEntry = new Entry<>(key, value);
-            map[slot] = newEntry;
-            count++;
-            return null;
-        }
-        Entry<K, V> original = (Entry<K, V>) map[slot];
-
-        if(!key.equals(original.key)){
-            throw new IllegalStateException("Key collision occurred");
+            GenericLinkedList<Entry<K, V>> slotList = new GenericLinkedList<>();
+            map[slot] = slotList;
         }
 
-        V oldValue = original.value;
-        original.value = value;
-        return oldValue;
+        // Deal with if we need to replace (if key is already present in slot)
+        GenericLinkedList<Entry<K, V>> slotList = (GenericLinkedList<Entry<K,V>>) map[slot];
+        for (int i = 0; i < slotList.size(); i++) {
+            Entry<K, V> currentEntry = slotList.get(i);
+            if(currentEntry.key.equals(key)){
+                V oldValue = currentEntry.value;
+                currentEntry.value = value;
+                return oldValue;
+            }
+        }
+
+        // Add new entry - no matching key was found
+        Entry<K, V> newEntry = new Entry<>(key, value);
+        slotList.add(newEntry);
+        count++;
+        return null;
     }
+
+    // todo: Write public V remove(K key)
 
     @SuppressWarnings("unchecked")
     public V get(K key){
@@ -51,8 +61,19 @@ public class HashMap<K, V> {
             return null;
         }
 
-        Entry<K, V> entry = (Entry<K, V>) map[slot];
-        return entry.value;
+        GenericLinkedList<Entry<K, V>> slotList = (GenericLinkedList<Entry<K,V>>) map[slot];
+        if(slotList.isEmpty()){
+            return null;
+        }
+
+        for (int i = 0; i < slotList.size(); i++) {
+            Entry<K, V> currentEntry = slotList.get(i);
+            if(currentEntry.key.equals(key)){
+                return currentEntry.value;
+            }
+        }
+
+        return null;
     }
 
     @SuppressWarnings("unchecked")
